@@ -1,0 +1,11 @@
+SELECT
+    score,  -- Selects the score column
+
+    DENSE_RANK() OVER (ORDER BY score DESC) AS `rank`
+    -- Assigns rank based on scores (highest score gets rank 1)
+
+FROM Scores
+-- Retrieves records from Scores table
+
+ORDER BY score DESC;
+-- Displays scores from highest to lowest
