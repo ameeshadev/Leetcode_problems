@@ -1,0 +1,12 @@
+CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
+BEGIN #It indicates the beginning of the function body.
+    SET N = N - 1; # Because SQL LIMIT uses zero-based offset.
+
+    RETURN (
+        SELECT DISTINCT salary
+        FROM Employee
+        ORDER BY salary DESC
+        LIMIT N, 1 # - offset – How many rows to skip.
+                     - count – How many rows to return.
+    );
+END
